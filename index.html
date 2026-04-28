@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pega Order Creation</title>
+    <script src='https://evonsys08.pegalabs.io/prweb/PRRestService/c11nsvc/v1/pega-embed.js'></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; background-color: #f4f7f9; }
+        #embed-container { width: 100%; min-height: 800px; background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        
+        /* CSS Fix to hide the AI button in the Shadow DOM */
+        pega-embed::part(autofill-button),
+        pega-embed::part(button-autofill) {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="embed-container"></div>
+
+    <script>
+        window.onload = function() {
+            const container = document.getElementById('embed-container');
+
+            // 1. Clear container
+            container.innerHTML = '';
+
+            // 2. Create the element
+            const pegaEmbed = document.createElement('pega-embed');
+            
+            // 3. Map the attributes from your latest snippet
+            pegaEmbed.setAttribute('id', 'theEmbed');
+            pegaEmbed.setAttribute('action', 'createCase');
+            pegaEmbed.setAttribute('caseTypeID', 'OJ20UV-PeopleEn-Work-LeadCapture');
+            pegaEmbed.setAttribute('themeID', 'PeopleEn'); 
+            pegaEmbed.setAttribute('casePage', 'assignment');
+            
+            // Connection & Auth info updated for customBearer
+            pegaEmbed.setAttribute('appAlias', 'people-engage');
+            pegaEmbed.setAttribute('pegaServerUrl', 'https://evonsys08.pegalabs.io/prweb/');
+            pegaEmbed.setAttribute('grantType', 'customBearer'); 
+            pegaEmbed.setAttribute('clientId', '11457106733648784787'); 
+            pegaEmbed.setAttribute('deferLoad', 'false');
+            
+            // Keeping customAttributes if you still need to pass user data to the case
+            
+            
+            pegaEmbed.setAttribute('style', 'width:100%');
+
+            // 4. Append to DOM
+            container.appendChild(pegaEmbed);
+        };
+    </script>
+
+</body>
+</html>
